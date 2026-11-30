@@ -1,6 +1,6 @@
 import numpy as np
 from gridworld import GridWorld
-
+import random
 
 class RLAgent:
     """
@@ -125,23 +125,24 @@ class RLAgent:
 
         return rewards_list
 
-
 if __name__ == '__main__':
+    random.seed(42)    # GridWorld Seed
+    np.random.seed(42) # Agent Seed
+
     world = GridWorld(size=5, 
-                  state_includes_location=False, 
-                  state_includes_sensory=True,  # this agent has features describing the state
-                  randomize_each_trial=True
-                  )
+                      state_includes_location=False,
+                      state_includes_sensory=True, 
+                      randomize_each_trial=True)
     state = world.reset()
     actions = world.get_actions(state)
-    w_size = len(np.array(list(state.values()) + [1.0]))
-    agent = RLAgent(alpha=0.05, gamma=0.9, epsilon=0.3, w_size=w_size, actions=actions)
-    rewards = agent.train(world, steps=20000)
-    print(f"first half = {sum(rewards[:5000]):.2f}\n")
-    print(f"second half = {sum(rewards[5000:]):.2f}\n")
-    print(f"weights = {np.round(agent.weights, 2)}\n")
-    print(f"initial weights = {np.round(agent.initial_weights, 2)}\n")
+    w_size = len(state) + 1
 
-    rewards = agent.run(world, learn=False, explore=True, steps=10000)
-    print(f"weights = {np.round(agent.weights, 2)}\n")
-    print(f"initial weights = {np.round(agent.initial_weights, 2)}\n")
+    agent = RLAgent(alpha=0.05, gamma=0.9, epsilon=0.3, w_size=w_size, actions=actions)
+    rewards = np.array(agent.train(world, steps=20000))
+
+    first, last = rewards[:10000], rewards[10000:]
+    print(f"first half: net={first.sum()}, goals={(first == 1).sum()}, hazards={(first == -1).sum()}")
+    print(f"last half:  net={last.sum()}, goals={(last == 1).sum()}, hazards={(last == -1).sum()}")
+
+    print("\nlearned weights:")
+    print(np.round(agent.weights, 2))
