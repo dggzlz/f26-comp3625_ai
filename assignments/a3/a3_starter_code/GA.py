@@ -24,6 +24,11 @@ class GA:
         self.mean_scores = []
         self.mean_genomes = []
 
+        # per-generation logs to compare innate genome vs learned weights
+        self.all_genomes = []
+        self.all_scores = []
+        self.all_info = []
+
     def select_parent(self, scores):
         """tournament: pick a few random genomes, return the one with the best score."""
         contenders = np.random.choice(self.pop_size, self.tournament_size, replace=False)
@@ -48,12 +53,20 @@ class GA:
     def step(self):
         """run one generation: score everyone, then breed the next population."""
         # 1. score every genome
-        scores = np.array([self.fitness_function(genome) for genome in self.population])
+        generation = len(self.best_scores)
+        results = [self.fitness_function(genome, generation) for genome in self.population]
+        scores = np.array([r[0] for r in results], dtype=float)
+        info = [r[1] for r in results]
 
         # 2. save results for this generation
         self.best_scores.append(scores.max())
         self.mean_scores.append(scores.mean())
         self.mean_genomes.append(self.population.mean(axis=0))
+
+        self.all_genomes.append(self.population.copy())
+        self.all_scores.append(scores.copy())
+        self.all_info.append(info)
+
         print(f'Generation {len(self.best_scores)}: best = {scores.max():.2f}, mean = {scores.mean():.2f}')
 
         # 3. elitism: the best genomes go straight into the next generation
@@ -78,8 +91,9 @@ class GA:
 
 if __name__ == '__main__':
     # test: evolve 10 numbers towards 0.5
-    def fitness(genome):
-        return -np.sum((genome - 0.5) ** 2)
+    def fitness(genome, generation):
+        return -np.sum((genome - 0.5) ** 2), {}
 
     ga = GA(n_dim=10, fitness_function=fitness, pop_size=100)
     ga.run(generations=30)
+
