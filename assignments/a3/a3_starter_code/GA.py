@@ -1,6 +1,6 @@
 import numpy as np
 
-class GeneticAlgorithm:
+class GA:
     """
     evolves a population of genomes. each genome is a 1D numpy array of numbers.
     """
@@ -81,5 +81,5 @@ if __name__ == '__main__':
     def fitness(genome):
         return -np.sum((genome - 0.5) ** 2)
 
-    ga = GeneticAlgorithm(n_dim=10, fitness_function=fitness, pop_size=100)
+    ga = GA(n_dim=10, fitness_function=fitness, pop_size=100)
     ga.run(generations=30)

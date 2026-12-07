@@ -12,7 +12,7 @@ class RLAgent:
     learning) so before-and-after behavior can be compared.
     """
 
-    def __init__(self, alpha, gamma, epsilon, w_size, actions, initial_weights=None):
+    def __init__(self, w_size, actions, initial_weights=None, alpha=0.05, gamma=0.9, epsilon=0.3):
         """
         Initialize the RL agent's hyperparameters and policy weights.
 
