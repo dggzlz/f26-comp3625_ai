@@ -11,9 +11,9 @@ from RLAgent import RLAgent
 from GA import GA
 
 GRID_SIZE = 6
-GENERATIONS = 75
-LIFESPAN = 250
-POP_SIZE = 100
+GENERATIONS = 100
+LIFESPAN = 300
+POP_SIZE = 75
 ALPHA = 0.05
 MUTATION_SIZE = 0.15
 RUNS = 10
@@ -121,7 +121,7 @@ if __name__ == "__main__":
     generations = np.arange(1, GENERATIONS + 1)
 
     # Figure 1:
-    # First average the 100 agents total rewards within each generation.
+    # First average the agents' total rewards within each generation.
     # Then average those generation scores across runs and compare the two conditions.
     fig, axis = plt.subplots()
     plot_runs(
