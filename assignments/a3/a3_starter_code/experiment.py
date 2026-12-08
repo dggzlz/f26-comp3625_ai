@@ -16,7 +16,7 @@ LIFESPAN = 300
 POP_SIZE = 75
 ALPHA = 0.05
 MUTATION_SIZE = 0.15
-RUNS = 10
+RUNS = 30
 
 # (action, feature) pairs tracked for genetic assimilation
 TRACKED = [('right', 'hazard_right'),
@@ -141,7 +141,7 @@ if __name__ == "__main__":
     axis.set_title('GA with learning vs GA alone')
     axis.legend()
     fig.tight_layout()
-    fig.savefig('fitness.png', dpi=150)
+    fig.savefig('img/fig1_fitness.png', dpi=150)
 
     # Figure 2:
     # Blue and orange track average inherited weights over generations.
@@ -177,7 +177,7 @@ if __name__ == "__main__":
         axis.set_ylabel('weight')
     axes[0, 0].legend(fontsize='small')
     fig.tight_layout()
-    fig.savefig('tracked_weights.png', dpi=150)
+    fig.savefig('img/fig2_tracked_weights.png', dpi=150)
 
     # Figure 3: 
     # Compare the average inherited weight with the average end-of-life learned weight.
@@ -203,6 +203,6 @@ if __name__ == "__main__":
         axis.set_ylabel('average weight')
     axes[0, 0].legend(fontsize='small')
     fig.tight_layout()
-    fig.savefig('learned_vs_inherited.png', dpi=150)
+    fig.savefig('img/fig3_learned_vs_inherited.png', dpi=150)
 
     plt.show()
