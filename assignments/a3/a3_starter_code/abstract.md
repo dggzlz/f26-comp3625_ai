@@ -21,7 +21,7 @@ To test the Baldwin effect, we run two experiments: ‘GA + learning’ and ‘G
     <img src="img/fig1_fitness.png" width = "50%"/>
 </p>
 
-**Fig 1.** Mean population fitness over 100 generations. GA + learning reaches positive reward (from -3.6 to +1.7), while GA alone plateaus in the negatives (from -18.3 to -4.0).     
+**Fig 1.** Mean population fitness over 100 generations. GA + learning reaches positive reward (from -3.6 to +1.5), while GA alone plateaus in the negatives (from -18.3 to -4.0).     
 
 <p align="center">
     <img src="img/fig2_tracked_weights.png" width = "50%"/>
